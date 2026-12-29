@@ -4,7 +4,7 @@ API de serviços de um pet shop, criada para a atividade final de Desenvolviment
 
 ## Integrante
 
-- Marcos Santana — marcos.santana@aluno.uepb.edu.br
+- José Marcos do Nascimento Santana — marcos.santana@aluno.uepb.edu.br
 
 ## Executar
 
@@ -16,7 +16,7 @@ npm start
 ```
 
 A API fica disponível em http://localhost:3000. A variável `PORT` permite escolher outra porta.
-Abra o mesmo endereço no navegador para listar, cadastrar, editar e excluir serviços pela interface.
+Abra o mesmo endereço no navegador para listar, cadastrar, editar e excluir serviços pela interface. (Lembrando que isso foi testado apenas no meu PC, localmente)
 
 ## Rotas de serviços
 
