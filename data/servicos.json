@@ -1,0 +1,4 @@
+[
+  { "id": 1, "nome": "Banho para cães", "preco": 45, "portePet": "pequeno", "duracaoMinutos": 40 },
+  { "id": 2, "nome": "Tosa higiênica", "preco": 65, "portePet": "medio", "duracaoMinutos": 60 }
+]

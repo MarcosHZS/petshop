@@ -1,0 +1,206 @@
+{
+  "info": {
+    "name": "PetShop Serviços",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "servicoId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar serviços",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/servicos"
+      }
+    },
+    {
+      "name": "Cadastrar serviço",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/servicos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Escovação de cães\",\n  \"preco\": 50,\n  \"portePet\": \"medio\",\n  \"duracaoMinutos\": 45\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set('servicoId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar serviço criado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/servicos/{{servicoId}}"
+      }
+    },
+    {
+      "name": "Editar serviço",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/servicos/{{servicoId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Escovação de cães\",\n  \"preco\": 55,\n  \"portePet\": \"medio\",\n  \"duracaoMinutos\": 45\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Excluir serviço criado",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/servicos/{{servicoId}}"
+      }
+    },
+    {
+      "name": "Bloqueio por porte inválido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/servicos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Escovação de cães\",\n  \"preco\": 50,\n  \"portePet\": \"invalido\",\n  \"duracaoMinutos\": 45\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Cadastrar usuário",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Marcos Santana\",\n  \"email\": \"marcos.santana@aluno.uepb.edu.br\",\n  \"senha\": \"petshop123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Bloqueio por e-mail duplicado",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Marcos Santana\",\n  \"email\": \"marcos.santana@aluno.uepb.edu.br\",\n  \"senha\": \"petshop123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Bloqueio por e-mail sem @",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Sem Arroba\",\n  \"email\": \"semarroba\",\n  \"senha\": \"123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Login válido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"marcos.santana@aluno.uepb.edu.br\",\n  \"senha\": \"petshop123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Login inválido (senha incorreta)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"marcos.santana@aluno.uepb.edu.br\",\n  \"senha\": \"errada\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Bloqueio por login incompleto",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"marcos.santana@aluno.uepb.edu.br\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "petshop-servicos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API de serviços de pet shop para a atividade de Desenvolvimento Web",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "cors": "^2.8.5", "express": "^5.1.0" }
+}

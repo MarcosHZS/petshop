@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #233733; background: #f3f6f1; }
+.container { width: min(1040px, 92%); margin: auto; }
+header { background: #175b50; color: white; padding: 30px 0; }
+.marca { font-size: .8rem; letter-spacing: .16em; font-weight: 700; color: #c1ead6; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0; }
+header p { margin: 0; }
+main { padding: 24px 0 48px; display: grid; gap: 24px; }
+.painel, article { background: white; border: 1px solid #d7e2da; border-radius: 14px; padding: 20px; }
+h2 { margin: 0 0 16px; }
+form, .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+label { display: grid; gap: 5px; font-weight: 600; }
+input, select, button { font: inherit; border-radius: 8px; padding: 10px; }
+input, select { border: 1px solid #aabdb1; min-width: 0; width: 100%; background: white; }
+button { cursor: pointer; border: 0; background: #175b50; color: white; font-weight: 600; }
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; grid-column: 1 / -1; }
+button.secundario, #cancelar { background: #e3eee7; color: #23483e; }
+button.excluir { background: #f8e2dc; color: #833724; }
+article h3 { margin: 0 0 8px; }
+article p { margin: 6px 0; }
+#mensagem:empty { display: none; }
+[hidden] { display: none !important; }

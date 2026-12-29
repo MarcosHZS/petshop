@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetShop Serviços</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="container"><span class="marca">PATA &amp; CIA</span><h1>PetShop Serviços</h1><p>Catálogo de cuidados para pets</p></div></header>
+  <main class="container">
+    <section class="painel">
+      <h2 id="titulo-form">Cadastrar serviço</h2>
+      <form id="form">
+        <label>Nome do serviço <input name="nome" required maxlength="100" placeholder="Ex.: Banho para cães"></label>
+        <label>Preço em reais <input name="preco" type="number" min="0.01" step="0.01" required></label>
+        <label>Porte do pet <select name="portePet"><option value="pequeno">Pequeno</option><option value="medio">Médio</option><option value="grande">Grande</option></select></label>
+        <label>Duração em minutos <input name="duracaoMinutos" type="number" min="15" max="240" step="1" required></label>
+        <div class="acoes"><button type="submit" id="salvar">Salvar serviço</button><button type="button" id="cancelar" hidden>Cancelar edição</button></div>
+      </form>
+      <p id="mensagem" role="status" aria-live="polite"></p>
+    </section>
+    <section><h2>Serviços cadastrados</h2><div id="lista" class="lista"></div></section>
+  </main>
+</body>
+</html>
